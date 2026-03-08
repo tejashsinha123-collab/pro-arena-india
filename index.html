@@ -1,0 +1,51 @@
+<div id="matchHub" style="padding: 40px 20px; background: #000; color: white;">
+    <h2 style="color: var(--accent); text-transform: uppercase;">🏆 National Match Schedule</h2>
+    <p style="color: #888;">Select your Day & Time to Book a Slot (52 Max)</p>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0;">
+        <button class="day-btn" onclick="showGames('Monday')">MON</button>
+        <button class="day-btn" onclick="showGames('Tuesday')">TUE</button>
+        <button class="day-btn" onclick="showGames('Wednesday')">WED</button>
+        <button class="day-btn" onclick="showGames('Thursday')">THU</button>
+        <button class="day-btn" onclick="showGames('Friday')">FRI</button>
+        <button class="day-btn" onclick="showGames('Saturday')">SAT</button>
+        <button class="day-btn" onclick="showGames('Sunday')" style="border-color: #007bff;">SUN</button>
+    </div>
+
+    <div id="gameSlots" style="margin-top: 30px;">
+        <h3 id="selectedDay" style="color: #fff;">Select a Day Above</h3>
+        <div id="slotsContainer" style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
+            </div>
+    </div>
+</div>
+
+<style>
+    .day-btn { background: #1a1a1a; color: white; border: 1px solid #444; padding: 10px 15px; cursor: pointer; border-radius: 5px; font-weight: bold; }
+    .day-btn:hover { border-color: var(--accent); background: #222; }
+    .game-card { background: #1a1a1a; border: 1px solid #333; padding: 20px; border-radius: 12px; width: 90%; max-width: 400px; text-align: left; position: relative;}
+    .game-time { font-size: 1.2rem; color: var(--accent); font-weight: bold; }
+    .slot-tag { position: absolute; top: 15px; right: 15px; background: #333; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; color: #aaa; }
+</style>
+
+<script>
+    const times = ["02:00 PM", "06:00 PM", "10:00 PM"]; // Your 3 daily games
+
+    function showGames(day) {
+        document.getElementById("selectedDay").innerText = day + " Matches";
+        const container = document.getElementById("slotsContainer");
+        container.innerHTML = ""; // Clear old slots
+
+        times.forEach(time => {
+            const card = `
+                <div class="game-card">
+                    <span class="slot-tag">52 SLOTS TOTAL</span>
+                    <div class="game-time">🕒 ${time}</div>
+                    <p style="margin: 5px 0; font-size: 0.9rem; color: #bbb;">National Skill-Squad Match</p>
+                    <p style="margin: 0; font-size: 0.8rem; color: #007bff;">Status: 🟢 Registration Open</p>
+                    <a href="YOUR_GOOGLE_FORM_LINK?day=${day}&time=${time}" class="btn" style="width: 100%; text-align: center; margin-top: 15px; box-sizing: border-box;">BOOK THIS SLOT</a>
+                </div>
+            `;
+            container.innerHTML += card;
+        });
+    }
+</script>
